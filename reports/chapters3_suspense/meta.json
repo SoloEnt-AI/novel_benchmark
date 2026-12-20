@@ -5,7 +5,8 @@
   "totals": {
     "models": 13,
     "works": 13,
-    "ratings": 13
+    "humanRatings": 0,
+    "modelRatings": 13
   },
   "title": "AI 写小说哪家强 · 悬疑文三章正文",
   "brandSub": "悬疑文三章正文",
@@ -13,8 +14,7 @@
   "tags": [
     "正文写作",
     "悬疑文",
-    "留白",
-    "AI 评审"
+    "留白"
   ],
   "summary": "同一份红月怪谈章纲，13 个模型各写连续三章，由单一 AI 匿名盲评。GPT-6.3 Astra 再拿 92 分，Muse Wonder 1.0、GLM-5.4、Claude Fable 5.2 同为 84 分。最难守的是第 1 章“不解释原因”，三份稿替红月给出了成因。",
   "description": "13 个模型按同一份悬疑文章纲连写三章，单一 AI 匿名盲评：总榜、六项拆解、章纲核验，以及每份稿件的全文与评语。",

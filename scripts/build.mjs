@@ -131,6 +131,13 @@ const reports = readdirSync(join(ROOT, 'reports'), { withFileTypes: true })
 			if (orphan.length) throw new Error(`${dir}：有 ${orphan.length} 条简评找不到对应作品`);
 		}
 
+		// 首页累计评分要分开统计真人评分和模型评分，两项都必须写明（没有就写 0）
+		const t = meta.totals || {};
+		if ('ratings' in t) throw new Error(`${dir}/meta.json：totals.ratings 已拆分为 humanRatings 与 modelRatings`);
+		for (const k of ['models', 'works', 'humanRatings', 'modelRatings']) {
+			if (!Number.isInteger(t[k]) || t[k] < 0) throw new Error(`${dir}/meta.json：totals.${k} 必须是非负整数`);
+		}
+
 		return { ...meta, dir, works, comments };
 	})
 	.sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : Number(b.issue) - Number(a.issue)));
@@ -619,6 +626,10 @@ for (const lang of LANGS) {
 // 首页的累计数字来自各期 meta.totals，与用于展示的 stats 解耦
 const sum = (key) => reports.reduce((n, r) => n + Number((r.totals || {})[key] || 0), 0);
 
+// 报告卡片上的评分来源标签
+const ratingSource = (tt) =>
+	tt.humanRatings && tt.modelRatings ? '真人 + 模型评分' : tt.modelRatings ? '模型评分' : '真人评分';
+
 const homeBytes = {};
 
 for (const lang of LANGS) {
@@ -630,6 +641,7 @@ for (const lang of LANGS) {
 			(r) => `<a class="rcard" href="reports/${r.slug}/">
           <div class="rtop">
             <span class="tag">${esc(fmt(t('第 %n 期'), { n: r.issue }))}</span>
+            <span class="tag muted">${esc(t(ratingSource(r.totals)))}</span>
             ${(r.tags || []).map((tag) => `<span class="tag muted">${esc(tag)}</span>`).join('')}
             <span class="rdate" style="margin-left:auto">${esc(r.date.replace(/-/g, '.'))}</span>
           </div>
@@ -648,7 +660,8 @@ for (const lang of LANGS) {
 		.replace('{{TOTAL_REPORTS}}', String(reports.length))
 		.replace('{{TOTAL_MODELS}}', String(sum('models')))
 		.replace('{{TOTAL_WORKS}}', String(sum('works')))
-		.replace('{{TOTAL_SCORES}}', String(sum('ratings')));
+		.replace('{{TOTAL_SCORES}}', String(sum('humanRatings') + sum('modelRatings')))
+		.replace('{{TOTAL_SCORES_SPLIT}}', esc(fmt(t('真人 %h · 模型 %m'), { h: sum('humanRatings'), m: sum('modelRatings') })));
 
 	if (/\{\{[A-Z_]+\}\}/.test(homeBody)) throw new Error('首页模板占位符未全部替换');
 

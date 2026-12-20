@@ -82,7 +82,7 @@ open dist/index.html          # 直接用浏览器打开即可，不需要起服
 ## 新增一期报告
 
 1. `cp -r reports/prosewriting_xianxia reports/<新 slug>`，删掉里面的 `data/`。
-2. 改 `meta.json`：`slug` 必须等于目录名；`stats` 是这期页面上展示的四个数字，随便写；`totals`（`models` / `works` / `ratings`）是首页累计数字的来源，两者互不影响。
+2. 改 `meta.json`：`slug` 必须等于目录名；`stats` 是这期页面上展示的四个数字，随便写；`totals`（`models` / `works` / `humanRatings` / `modelRatings`）是首页累计数字的来源，两者互不影响。真人评分和模型评分分开写，没有的一项写 0；首页累计评分会显示两者构成，报告卡片自动标出「真人评分」「模型评分」或「真人 + 模型评分」。
 3. 改 `page.template.html`：正文和 `MODELS` 数组。
 4. 要公开原文就放入 `data/works.json` 和 `data/comments.json`（格式见下），并在模板里保留 `__WORK_TEXT__` 和 `__COMMENTS__` 两个占位符；不公开原文就整个 `data/` 不要，构建会自动跳过。
 5. 要公开测试素材，把每一轮的原始文件放进 `materials/<run>/`（`<run>` 形如 `compare-gpt-01`，末段是轮次），并在 `meta.json` 的 `materials.map` 里写好「前缀 → 模型名」的映射、`materials.order` 里写分组顺序。构建会把 markdown 渲染成素材浏览器，图片等二进制原样拷贝。
