@@ -277,6 +277,7 @@ a.btn-ghost:hover { text-decoration: none; }
   font-size: 2.8rem; font-weight: 600; line-height: 1; color: var(--accent);
 }
 .stat span { font-size: .82rem; font-weight: 600; color: var(--ink-3); }
+.stat small { display: block; margin-top: 4px; font-size: .74rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
 section.chapter { padding: 72px 0 12px; }
 .chead { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 28px; }

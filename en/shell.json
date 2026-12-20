@@ -75,5 +75,9 @@
   "读原文": "Read the texts",
   "规律": "Patterns",
   "测试产出": "Output",
-  "运行轮次": "Runs"
+  "运行轮次": "Runs",
+  "真人 %h · 模型 %m": "Human %h · Model %m",
+  "真人 + 模型评分": "Human + model rated",
+  "模型评分": "Model-rated",
+  "真人评分": "Human-rated"
 }
