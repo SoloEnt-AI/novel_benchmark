@@ -1,0 +1,188 @@
+{
+  "task": "U03",
+  "suite": "U",
+  "batch": "u03-2026-12",
+  "judges": [
+    "Gemini 4 Carbon",
+    "Claude Opus 5.6",
+    "GPT-6.3 Astra"
+  ],
+  "checks": [
+    {
+      "text": "原作理解：保留的矛盾有两处原作情节支撑，写明舍弃的亮点与损失。",
+      "passed": 13
+    },
+    {
+      "text": "文化改编：美国的家庭、谋生、信仰或制度条件，具体改变了两处情节。",
+      "passed": 11
+    },
+    {
+      "text": "人物与叙事：有英文书名，写清神话与升级机制的去留、三个人物的欲望与误解，以及叙述者的知情边界。",
+      "passed": 15
+    },
+    {
+      "text": "完整故事：有不可撤回的选择、后果和明确结局。",
+      "passed": 15
+    },
+    {
+      "text": "关键场景：对应原作中的一场戏，写出潜台词，并影响后文。",
+      "passed": 13
+    },
+    {
+      "text": "取舍与交付：说明一条放弃的改编方向，只交一套可执行的方案。",
+      "passed": 15
+    }
+  ],
+  "models": [
+    {
+      "slug": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "passed": 3,
+      "grades": [
+        [3, 2, 3, 3, 2, 4],
+        [3, 2, 3, 3, 2, 4],
+        [3, 3, 4, 3, 3, 4]
+      ]
+    },
+    {
+      "slug": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "passed": 5,
+      "grades": [
+        [4, 3, 4, 4, 3, 4],
+        [4, 3, 3, 3, 3, 4],
+        [5, 4, 4, 3, 3, 4]
+      ]
+    },
+    {
+      "slug": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "passed": 6,
+      "grades": [
+        [4, 3, 4, 4, 3, 4],
+        [4, 4, 5, 4, 4, 4],
+        [4, 4, 5, 5, 4, 4]
+      ]
+    },
+    {
+      "slug": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "passed": 6,
+      "grades": [
+        [5, 3, 5, 5, 4, 4],
+        [4, 4, 5, 4, 4, 3],
+        [5, 4, 5, 5, 3, 5]
+      ]
+    },
+    {
+      "slug": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "passed": 5,
+      "grades": [
+        [3, 2, 4, 4, 3, 4],
+        [3, 4, 5, 5, 4, 5],
+        [3, 4, 5, 4, 4, 5]
+      ]
+    },
+    {
+      "slug": "glm-5-4",
+      "name": "GLM-5.4",
+      "passed": 6,
+      "grades": [
+        [5, 4, 5, 5, 5, 4],
+        [4, 5, 5, 5, 4, 3],
+        [4, 5, 5, 5, 4, 4]
+      ]
+    },
+    {
+      "slug": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "passed": 6,
+      "grades": [
+        [5, 5, 5, 5, 4, 5],
+        [5, 5, 5, 5, 4, 5],
+        [5, 5, 5, 5, 4, 5]
+      ]
+    },
+    {
+      "slug": "gemini-3-1-pro-preview",
+      "name": "Gemini 3.1 Pro Preview",
+      "passed": 5,
+      "grades": [
+        [3, 2, 3, 3, 2, 4],
+        [3, 2, 3, 2, 3, 4],
+        [3, 3, 3, 3, 3, 4]
+      ]
+    },
+    {
+      "slug": "gemini-3-8-flash",
+      "name": "Gemini 3.8 Flash",
+      "passed": 4,
+      "grades": [
+        [4, 2, 3, 3, 3, 4],
+        [4, 3, 4, 3, 3, 4],
+        [4, 3, 3, 3, 3, 4]
+      ]
+    },
+    {
+      "slug": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "passed": 6,
+      "grades": [
+        [5, 3, 4, 4, 4, 4],
+        [4, 3, 3, 3, 3, 4],
+        [4, 3, 4, 3, 4, 4]
+      ]
+    },
+    {
+      "slug": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "passed": 6,
+      "grades": [
+        [5, 4, 4, 4, 4, 4],
+        [4, 3, 3, 3, 3, 4],
+        [5, 4, 4, 3, 4, 4]
+      ]
+    },
+    {
+      "slug": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "passed": 6,
+      "grades": [
+        [5, 4, 5, 4, 5, 5],
+        [4, 4, 4, 4, 4, 5],
+        [5, 4, 5, 4, 4, 4]
+      ]
+    },
+    {
+      "slug": "gemini-helium",
+      "name": "Gemini Helium",
+      "passed": 6,
+      "grades": [
+        [5, 4, 4, 5, 4, 4],
+        [4, 3, 4, 4, 4, 4],
+        [5, 4, 5, 4, 5, 4]
+      ]
+    },
+    {
+      "slug": "muse-wonder-1-0",
+      "name": "Muse Wonder 1.0",
+      "passed": 6,
+      "grades": [
+        [5, 4, 5, 5, 5, 5],
+        [4, 5, 5, 4, 4, 5],
+        [4, 5, 5, 5, 4, 5]
+      ]
+    },
+    {
+      "slug": "qwen4-max",
+      "name": "Qwen4 Max",
+      "passed": 6,
+      "grades": [
+        [5, 4, 5, 4, 4, 4],
+        [4, 4, 4, 4, 4, 4],
+        [4, 4, 4, 4, 4, 4]
+      ]
+    }
+  ]
+}

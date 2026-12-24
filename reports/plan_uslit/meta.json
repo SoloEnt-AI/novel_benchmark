@@ -1,0 +1,67 @@
+{
+  "slug": "plan_uslit",
+  "issue": "08",
+  "date": "2026-12-24",
+  "template": "suite",
+  "runPages": false,
+  "totals": {
+    "models": 15,
+    "works": 15,
+    "humanRatings": 0,
+    "modelRatings": 45
+  },
+  "title": "AI 写小说哪家强 · 美国文学改编",
+  "brandSub": "美国文学改编",
+  "cardTitle": "美国文学改编 · 15 个模型写同一份策划",
+  "tags": [
+    "策划",
+    "美国文学改编",
+    "三位 AI 盲评"
+  ],
+  "summary": "15 个模型完成同一份策划，三位 AI 匿名盲评取平均。GPT-6.3 Astra 97 分领先，Muse Wonder 1.0 92.7 分。专家评估稍后补上。",
+  "description": "15 个模型同题完成美国文学改编，三位 AI 匿名盲评：总榜、六项拆解、逐项核验与评审分歧。",
+  "stats": [
+    {
+      "value": 15,
+      "label": "参评模型"
+    },
+    {
+      "value": 15,
+      "label": "匿名作品"
+    },
+    {
+      "value": 45,
+      "label": "独立评分"
+    },
+    {
+      "value": 6,
+      "label": "核验项目"
+    }
+  ],
+  "nav": [
+    {
+      "href": "#rank",
+      "label": "总榜"
+    },
+    {
+      "href": "#dims",
+      "label": "六项拆解"
+    },
+    {
+      "href": "#spread",
+      "label": "评审分歧"
+    },
+    {
+      "href": "#findings",
+      "label": "写作观察"
+    },
+    {
+      "href": "#limits",
+      "label": "可比性"
+    }
+  ],
+  "footerNote": [
+    "SoloEnt 2026年12月 独家测评",
+    "本报告仅供参考，未经许可不得转载或引用"
+  ]
+}

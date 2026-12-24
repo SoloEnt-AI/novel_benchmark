@@ -1,0 +1,66 @@
+/* 三位评审系列报告（scripts/suite.mjs）专用样式 */
+h3.mini { font-size: .8rem; font-weight: 800; letter-spacing: .08em; color: var(--accent); margin-bottom: 10px; }
+.card .note + .note { margin-top: 10px; }
+.card .scroller + .note, .card .cks + .note, .card .legend + .note { margin-top: 18px; }
+.card h3.ct { font-size: 1rem; margin-bottom: 8px; }
+
+.hm { width: 100%; border-collapse: separate; border-spacing: 3px; font-size: .84rem; }
+.hm th { font-size: .72rem; color: var(--ink-3); font-weight: 700; padding: 4px 6px; text-align: center; white-space: nowrap; }
+.hm th.l, .hm td.l { text-align: left; }
+.hm td { text-align: center; padding: 0; }
+.hm td.l { padding-right: 12px; white-space: nowrap; }
+.hm td.l a { color: var(--ink); }
+.hm td.l a:hover { color: var(--accent-ink); }
+.hm .rk { font-family: var(--font-mono); color: var(--ink-3); font-size: .76rem; display: inline-block; width: 24px; }
+.hm .c { display: grid; place-items: center; height: 30px; min-width: 42px; border-radius: var(--r-tag); font-family: var(--font-mono); font-weight: 700; }
+.g5 { background: var(--accent); color: #fff; }
+.g4 { background: var(--accent-soft-2); color: var(--accent-ink); }
+.g3 { background: var(--surface-2); color: var(--ink-2); }
+.g2, .g1, .g0 { background: var(--warn-soft); color: var(--warn); }
+.hm .tot { font-family: var(--font-mono); font-weight: 800; font-size: .92rem; padding: 4px 6px; }
+.hm .jd { font-family: var(--font-mono); color: var(--ink-2); padding: 4px 6px; }
+.hm tr.avg td { color: var(--ink-3); font-family: var(--font-mono); font-size: .76rem; padding-top: 8px; }
+.rank td { height: 34px; }
+.rank .barcol { width: 34%; min-width: 120px; }
+.bar { display: block; height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+
+.cks { list-style: none; margin: 0; padding: 0; }
+.cks li { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: .88rem; line-height: 1.75; color: var(--ink-2); }
+.cks small { color: var(--accent); font-weight: 700; margin-right: 10px; white-space: nowrap; }
+.ck-n { font-family: var(--font-mono); white-space: nowrap; color: var(--ink-3); }
+.ck-n.miss, .dp-val.out { color: var(--accent-ink); font-weight: 800; }
+
+.dp-dot.j1, .k.j1 { background: var(--accent); }
+.dp-dot.j2, .k.j2 { background: var(--ink); }
+.dp-dot.j3, .k.j3 { background: var(--teal); }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 6px; font-size: .76rem; color: var(--ink-3); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.k { width: 10px; height: 10px; border-radius: 50%; }
+.k.m { width: 2px; height: 14px; border-radius: 0; background: var(--ink); opacity: .55; }
+
+.fgrid, .whogrid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 980px) { .fgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 860px) { .whogrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fcard h3 { font-size: 1.02rem; margin-bottom: 10px; line-height: 1.5; }
+.fcard p { font-size: .88rem; color: var(--ink-2); line-height: 1.85; }
+.fcard p + p { margin-top: 10px; }
+.who { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+.who-head { display: flex; align-items: baseline; gap: 10px; }
+.who-rank { font-family: var(--font-mono); color: var(--ink-3); font-size: .8rem; }
+.who-name { font-weight: 800; font-size: 1.02rem; }
+.who-score { margin-left: auto; font-family: var(--font-mono); font-weight: 800; font-size: 1.35rem; color: var(--accent-ink); }
+.who p { font-size: .86rem; line-height: 1.8; color: var(--ink-2); }
+.who .lab { font-weight: 800; color: var(--ink); margin-right: 8px; }
+.openw { align-self: flex-start; margin-top: auto; padding: 5px 12px; font-size: .8rem; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); border-radius: var(--r-sm); }
+
+.xt .up { color: var(--teal-ink); font-weight: 700; font-family: var(--font-mono); }
+.xt .down { color: var(--accent-ink); font-weight: 700; font-family: var(--font-mono); }
+.xt .flat { color: var(--ink-3); font-family: var(--font-mono); }
+.lim { margin: 0; }
+.lim dt { font-size: .92rem; font-weight: 800; }
+.lim dd { margin: 5px 0 18px; font-size: .88rem; line-height: 1.8; color: var(--ink-2); }
+.lim dd:last-child { margin-bottom: 0; }
+.hm .jd small{display:block;font-size:11px;color:var(--ink-3,inherit);opacity:.75}
+/* 窄屏先让分数露出来，条形图只是重复信息 */
+@media (max-width: 640px) { .hm.rank .barcol { display: none; } }

@@ -1,10 +1,10 @@
 # SoloEnt 模型写作测评
 
-同一份大纲，多个模型各写几遍，交给读网文的人双盲打分。本仓库是这系列测评的成果站：**首页列出全部报告，每期报告是一个二级页**。
+同一份任务交给多个模型，由读者或 AI 评审匿名打分，每期写明评分来源。本仓库是这系列测评的成果站：**首页列出全部报告，每期报告是一个二级页**。
 
 线上地址：<https://benchmark.soloent.ai/>（GitHub Pages 备用：<https://soloent-ai.github.io/novel_benchmark/>）
 
-页面是**静态站**，无运行时依赖、无外部请求，参评作品原文和评审简评全部内联，离线可读。视觉与 soloent-web 官网改版后的设计规范一致（白底 + 蟹红、扁平无投影、衬线字体，见 <https://soloent.cn/zh/styleguide>）；深色模式跟随系统，用同一套暖色调。字体自托管在 `src/fonts/`（Noto Serif SC 按 unicode-range 分片、Cormorant Garamond），构建时复制到 `dist/fonts/`，不请求任何外部字体服务。
+页面是**静态站**，无运行时依赖、无外部请求，已公开的作品原文和评审简评全部内联，离线可读。视觉与 soloent-web 官网改版后的设计规范一致（白底 + 蟹红、扁平无投影、衬线字体，见 <https://soloent.cn/zh/styleguide>）；深色模式跟随系统，用同一套暖色调。字体自托管在 `src/fonts/`（Noto Serif SC 按 unicode-range 分片、Cormorant Garamond），构建时复制到 `dist/fonts/`，不请求任何外部字体服务。
 
 ## 站点结构
 
@@ -25,8 +25,11 @@
 |---|---|---|
 | 01 | `writingflow_18models` | 全流程 · 18 模型汇总：从 Plan 引导到第一章落盘，四维拆解 + 成本 |
 | 02 | `prosewriting_xianxia` | 正文写作 · 仙侠篇：10 个模型 × 3 篇第一章，117 份双盲评分 |
-
-首页按 `date` 倒序排列，期号写在各自的 `meta.json` 里。
+| 03–05 | `prosewriting_naodong`、`prosewriting_niandai`、`crossgenre_3rounds` | 脑洞篇、年代篇，以及三个题材的汇总 |
+| 06 | `chapters3_game` | 正文写作 · 游戏文三章（W01），13 个模型，单一 AI 评审 |
+| 07 | `chapters3_suspense` | 正文写作 · 悬疑文三章（W02），13 个模型，单一 AI 评审 |
+| 08 | `plan_uslit` | 策划 · 美国文学改编（U03），15 个模型，三位 AI 评审取平均 |
+| 09 | `plan_naruto` | 策划 · 火影同人（F03），15 个模型，三位 AI 评审取平均 |
 
 ## 目录结构
 
@@ -37,6 +40,7 @@ src/
     base.css            设计令牌 + 基础样式 + 导航 + 页脚（所有页面共用）
     home.css            首页专用样式
     report.css          报告详情页专用样式（图表 / 阅读器 / 表格…）
+    suite.css           三位评审系列专用样式
     shell.js            滚动进度、入场动画、数字滚动
     nav.html            顶部导航模板
     footer.html         页脚模板
@@ -47,15 +51,20 @@ reports/<slug>/
   data/works.json       参评作品正文，key 是四位数匿名编号（可选）
   data/comments.json    评审简评，按编号关联到作品（可选）
   materials/<run>/**    这一轮跑出来的原始文件（可选），构建时渲染成素材浏览器
+  content.json          仅三位评审系列：这期的文字，替代 page.template.html
+  data/scores.json      仅三位评审系列：每个模型三位评审的六项等级和逐项核验
+  data/notes.json       仅策划题：每个模型一位评审的「保留 / 先改」原话，选打分最接近均分的，不取自评
 en/
   shell.json            外壳 + 首页 + 素材页的英文文案
+  suite.json            三位评审系列共用版式的英文文案
   reports/<slug>.json   这一期正文与 meta 的英文文案
   README.md             英文文案怎么改
 scripts/build.mjs       编译成 dist/ 下的中英两套页面
+scripts/suite.mjs       三位评审系列的页面生成：由等级算总分、名次和图表
 .github/workflows/      push 到 main 自动构建并部署到 GitHub Pages
 ```
 
-分数、价格等汇总数据直接写在各期 `page.template.html` 顶部的 `MODELS` / `WORKS` 两个数组里，改数字在那里改。
+其余各期的分数、价格等汇总数据直接写在各期 `page.template.html` 顶部的 `MODELS` / `WORKS` 两个数组里，改数字在那里改。
 
 ## 英文版怎么来的
 
@@ -96,6 +105,18 @@ open dist/index.html          # 直接用浏览器打开即可，不需要起服
 // comments.json
 [{ "workId": "2017", "code": "C01", "group": "资深组", "total": 6, "note": "……" }]
 ```
+
+## 三位评审系列
+
+`meta.json` 写 `"template": "suite"` 的期没有 `page.template.html`，页面由 `scripts/suite.mjs` 按数据生成。
+
+- `data/scores.json` 只存三位评审的 0–5 级等级，总分、名次、均分和图表都在构建时算出，不要手写分数。权重在 `scripts/suite.mjs` 的 `SUITES`。
+- 图表随数据更新，`content.json` 与 `meta.json` 里的文字不会。改等级后，要一并改里面提到的分数和名次，以及 `en/reports/<slug>.json` 的对应译文。
+- 「放到全部十二道题里看」在十道正文题都发布后才显示，读取同系列所有期的数据，改一期的等级会同时影响其他期的这张表。
+- 正文题（W）在读者评选结束前，不放原文、原句、章名、单稿字数和单稿核验明细。本仓库是公开的，提交历史同样可见，未公开的内容不要提交。
+- `judges` 是三位评审的模型名，顺序与 `grades` 一致；评审与参评模型同名时，表里自动标「自评」。
+- `meta.json` 的 `runPages` 控制是否链接到 soloent.ai 的稿件页（原文与全部解读）。稿件页上线后改为 `true`。
+- 真人评分和专家评估目前是空位，拿到结果后在 `scripts/suite.mjs` 里补上展示，并更新 `totals.humanRatings`。
 
 ## 部署
 

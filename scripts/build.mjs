@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, posix } from 'node:path';
+import { renderSuite } from './suite.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8');
@@ -16,7 +17,7 @@ const SITE = {
 	name: 'SoloEnt 模型写作测评',
 	title: 'AI 写小说哪家强 · SoloEnt 模型写作测评',
 	description:
-		'SoloEnt 模型写作测评：同一份大纲，多个模型各写几遍，交给读网文的人双盲打分。每期公开全部原文、原始评语与统计口径。',
+		'SoloEnt 模型写作测评：同一份大纲，多个模型各写几遍，交给读网文的人双盲打分。每期公开评分数据、统计口径与测试局限。',
 	url: siteUrl,
 };
 
@@ -85,6 +86,7 @@ function makeTranslator(dictFiles) {
 const noop = (s) => s;
 // 各语言的翻译函数：外壳一份，每期报告在外壳基础上叠自己的词典
 const SHELL_DICT = 'en/shell.json';
+const SUITE_DICT = 'en/suite.json'; // template 为 suite 的各期共用的版式文案
 const reportDict = (slug) => `en/reports/${slug}.json`;
 
 const shellT = { zh: noop, en: makeTranslator([SHELL_DICT]) };
@@ -92,7 +94,7 @@ const reportTranslators = new Map();
 const translatorFor = (slug, langId) => {
 	if (langId === 'zh') return noop;
 	if (!reportTranslators.has(slug)) {
-		reportTranslators.set(slug, makeTranslator([SHELL_DICT, reportDict(slug)]));
+		reportTranslators.set(slug, makeTranslator([SHELL_DICT, ...(suiteScores.has(slug) ? [SUITE_DICT] : []), reportDict(slug)]));
 	}
 	return reportTranslators.get(slug);
 };
@@ -100,6 +102,7 @@ const translatorFor = (slug, langId) => {
 const BASE_CSS = read('src/shell/base.css');
 const HOME_CSS = read('src/shell/home.css');
 const REPORT_CSS = read('src/shell/report.css');
+const SUITE_CSS = read('src/shell/suite.css');
 const MATERIALS_CSS = read('src/shell/materials.css');
 const SHELL_JS = read('src/shell/shell.js');
 const NAV = read('src/shell/nav.html');
@@ -138,9 +141,18 @@ const reports = readdirSync(join(ROOT, 'reports'), { withFileTypes: true })
 			if (!Number.isInteger(t[k]) || t[k] < 0) throw new Error(`${dir}/meta.json：totals.${k} 必须是非负整数`);
 		}
 
+		// 三位评审系列：正文由 scripts/suite.mjs 按数据生成，没有 page.template.html
+		if (meta.template === 'suite') {
+			const json = (name) => JSON.parse(read(dir, name));
+			const notes = existsSync(join(ROOT, dir, 'data/notes.json')) ? json('data/notes.json') : null;
+			return { ...meta, dir, works, comments, suite: { scores: json('data/scores.json'), content: json('content.json'), notes } };
+		}
+
 		return { ...meta, dir, works, comments };
 	})
 	.sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : Number(b.issue) - Number(a.issue)));
+
+const suiteScores = new Map(reports.filter((r) => r.suite).map((r) => [r.slug, r.suite.scores]));
 
 if (!reports.length) throw new Error('reports/ 下没有找到任何 meta.json');
 
@@ -581,8 +593,9 @@ for (const lang of LANGS) {
 		const r = localize(raw, t);
 
 		// 先翻译模板，再塞作品原文与评语——它们是被评的对象，始终保持中文
-		const tpl = t(read(r.dir, 'page.template.html'));
-		const body = tpl
+		const suite = r.suite && renderSuite({ report: r, ...r.suite, all: suiteScores, lang, t });
+		const tpl = suite ? suite.template : t(read(r.dir, 'page.template.html'));
+		const body = (suite ? suite.html : tpl)
 			.replace('__WORK_TEXT__', JSON.stringify(r.works))
 			.replace('__COMMENTS__', JSON.stringify(r.comments));
 		if (/__WORK_TEXT__|__COMMENTS__/.test(body)) throw new Error(`${r.dir}：模板占位符未全部替换`);
@@ -596,7 +609,7 @@ for (const lang of LANGS) {
 			rel: `reports/${r.slug}/`,
 			title: `${r.title} · ${t(SITE.name)}`,
 			description: r.description,
-			css: `${BASE_CSS}\n${REPORT_CSS}`,
+			css: `${BASE_CSS}\n${REPORT_CSS}${r.suite ? `\n${SUITE_CSS}` : ''}`,
 			body,
 			navLinks,
 			brandSub: r.brandSub,
