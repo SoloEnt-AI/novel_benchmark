@@ -26,8 +26,6 @@
 | 01 | `writingflow_18models` | 全流程 · 18 模型汇总：从 Plan 引导到第一章落盘，四维拆解 + 成本 |
 | 02 | `prosewriting_xianxia` | 正文写作 · 仙侠篇：10 个模型 × 3 篇第一章，117 份双盲评分 |
 | 03–05 | `prosewriting_naodong`、`prosewriting_niandai`、`crossgenre_3rounds` | 脑洞篇、年代篇，以及三个题材的汇总 |
-| 06 | `chapters3_game` | 正文写作 · 游戏文三章（W01），13 个模型，单一 AI 评审 |
-| 07 | `chapters3_suspense` | 正文写作 · 悬疑文三章（W02），13 个模型，单一 AI 评审 |
 | 08 | `plan_uslit` | 策划 · 美国文学改编（U03），15 个模型，三位 AI 评审取平均 |
 | 09 | `plan_naruto` | 策划 · 火影同人（F03），15 个模型，三位 AI 评审取平均 |
 
